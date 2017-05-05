@@ -1,5 +1,6 @@
 ## Install dependancies
 
+### nginx
 ```bash
 $ sudo apt install nginx
 ```
@@ -17,3 +18,30 @@ Our vps doesn't support IPv6, so we need to edit `/etc/nginx/sites-enabled/defau
 ```
 
 Don't forget to re-run `apt install nginx`
+
+### Others
+
+```bash
+sudo apt install git 
+
+# Geodjango libraries
+sudo apt install python3-venv python3-pip binutils libproj-dev gdal-bin libgeoip1 python-gdal libsqlite3-mod-spatialite
+```
+
+### Create user
+
+```
+sudo adduser    --system    --shell /bin/bash     --disabled-password      django
+
+```
+### Create our website
+
+```bash
+$ sudo su django
+$ cd
+$ mkdir sites
+$ mkdir sites/iotdemo.bfh.ch
+$ cd sites/iotdemo.bfh.ch
+$ python3 -m venv ../virtualenv
+$ git clone https://github.com/BFH-E2d/iotdemo.git source
+$ ../virtualenv/bin/pip install -r requirements.txt
