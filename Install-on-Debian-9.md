@@ -89,6 +89,8 @@ Description=Gunicorn server for iotdemo.bfh.ch
 [Service]
 Restart=on-failure
 User=django
+Environment=DJANGO_SECRET_KEY=REPLACE_ME_BY_A_GENERATED_SECRET_KEY
+Environment=DJANGO_ALLOWED_HOSTS=iotdemo.bfh.ch
 WorkingDirectory=/home/django/sites/iotdemo.bfh.ch/source
 ExecStart=/home/django/sites/iotdemo.bfh.ch/virtualenv/bin/gunicorn \
   --bind unix:/tmp/iotdemo.bfh.ch.socket \
