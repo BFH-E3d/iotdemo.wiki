@@ -22,8 +22,8 @@ Don't forget to re-run `apt install nginx`
 ### Others
 
 ```bash
-sudo apt install git 
-
+sudo apt install git curl
+sudo install nodejs npm 
 # Geodjango libraries
 sudo apt install python3-venv python3-pip binutils libproj-dev gdal-bin libgeoip1 python-gdal libsqlite3-mod-spatialite
 ```
@@ -44,4 +44,15 @@ $ mkdir sites/iotdemo.bfh.ch
 $ cd sites/iotdemo.bfh.ch
 $ python3 -m venv ../virtualenv
 $ git clone https://github.com/BFH-E2d/iotdemo.git source
+$ ../virtualenv/bin/pip install wheel
 $ ../virtualenv/bin/pip install -r requirements.txt
+$ ../virtualenv/bin/python manage.py migrate
+$ ../virtualenv/bin/python manage.py collectstatic
+$ exit
+```
+
+```
+$ sudo unlink /etc/nginx/sites-enabled/default
+$ sudo ln -s /etc/nginx/sites-available/iotdemo.bfh.ch /etc/nginx/sites-enabled/iotdemo.bfh.ch
+$ sudo service nginx restart
+```
