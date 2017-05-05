@@ -100,5 +100,7 @@ ExecStart=/home/django/sites/iotdemo.bfh.ch/virtualenv/bin/gunicorn \
 [Install]
 WantedBy=multi-user.target
 ```
-
+We need to protect the secret key:
+```bash
+$ sudo chmod 600 /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service 
 ```
