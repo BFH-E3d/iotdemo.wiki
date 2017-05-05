@@ -102,5 +102,5 @@ WantedBy=multi-user.target
 ```
 We need to protect the secret key:
 ```bash
-$ sudo chmod 600 /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service 
+$ sudo chmod 640 /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service 
 ```
