@@ -45,14 +45,57 @@ $ cd sites/iotdemo.bfh.ch
 $ python3 -m venv ../virtualenv
 $ git clone https://github.com/BFH-E2d/iotdemo.git source
 $ ../virtualenv/bin/pip install wheel
+$ ../virtualenv/bin/pip install gunicorn
 $ ../virtualenv/bin/pip install -r requirements.txt
 $ ../virtualenv/bin/python manage.py migrate
 $ ../virtualenv/bin/python manage.py collectstatic
 $ exit
 ```
+## Nginx config
+
+Put
+```
+server {
+	listen 80;
+	server_name iotdemo.bfh.ch;
+
+	location /static {
+		alias /home/django/sites/iotdemo.bfh.ch/static;
+	}
+
+	location / {
+		proxy_set_header Host $host;
+		proxy_pass http://unix:/tmp/iotdemo.bfh.ch.socket;
+	}
+}
+```
+
+in /etc/nginx/sites-available/iotdemo.bfh.ch
 
 ```
 $ sudo unlink /etc/nginx/sites-enabled/default
 $ sudo ln -s /etc/nginx/sites-available/iotdemo.bfh.ch /etc/nginx/sites-enabled/iotdemo.bfh.ch
 $ sudo service nginx restart
+```
+## Systemd config
+```
+sudo vim /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service
+```
+
+with:
+`[Unit]
+Description=Gunicorn server for iotdemo.bfh.ch
+
+[Service]
+Restart=on-failure
+User=django
+WorkingDirectory=/home/django/sites/iotdemo.bfh.ch/source
+ExecStart=/home/django/sites/iotdemo.bfh.ch/virtualenv/bin/gunicorn \
+  --bind unix:/tmp/iotdemo.bfh.ch.socket \
+    iotdemo.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+``
+
 ```
