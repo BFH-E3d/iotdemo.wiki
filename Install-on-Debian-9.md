@@ -83,7 +83,8 @@ sudo vim /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service
 ```
 
 with:
-`[Unit]
+```
+[Unit]
 Description=Gunicorn server for iotdemo.bfh.ch
 
 [Service]
@@ -98,6 +99,6 @@ ExecStart=/home/django/sites/iotdemo.bfh.ch/virtualenv/bin/gunicorn \
 
 [Install]
 WantedBy=multi-user.target
-``
+```
 
 ```
