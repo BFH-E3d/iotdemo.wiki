@@ -22,8 +22,7 @@ Don't forget to re-run `apt install nginx`
 ### Others
 
 ```bash
-sudo apt install git curl
-sudo install nodejs npm 
+sudo apt install git
 # Geodjango libraries
 sudo apt install python3-venv python3-pip binutils libproj-dev gdal-bin libgeoip1 python-gdal libsqlite3-mod-spatialite
 ```
