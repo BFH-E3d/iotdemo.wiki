@@ -81,6 +81,43 @@ $ sudo unlink /etc/nginx/sites-enabled/default
 $ sudo ln -s /etc/nginx/sites-available/iotdemo.bfh.ch /etc/nginx/sites-enabled/iotdemo.bfh.ch
 $ sudo service nginx restart
 ```
+
+
+## Systemd config
+```
+sudo vim /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service
+```
+
+with:
+```
+[Unit]
+Description=Gunicorn server for iotdemo.bfh.ch
+
+[Service]
+Restart=on-failure
+User=django
+Environment=DJANGO_SECRET_KEY=REPLACE_ME_BY_A_GENERATED_SECRET_KEY
+Environment=DJANGO_ALLOWED_HOSTS=iotdemo.bfh.ch
+WorkingDirectory=/home/django/sites/iotdemo.bfh.ch/source
+ExecStart=/home/django/sites/iotdemo.bfh.ch/virtualenv/bin/gunicorn \
+  --bind unix:/tmp/iotdemo.bfh.ch.socket \
+    iotdemo.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+```
+We need to protect the secret key:
+```bash
+$ sudo chmod 640 /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service 
+```
+
+And finally:
+
+```bash
+$ sudo systemctl start gunicorn-iotdemo.bfh.ch.service
+$ sudo systemctl enable gunicorn-iotdemo.bfh.ch.service
+```
+
 ## HTTPS with let's encrypt
 Note: This script modify the content of /etc/nginx/sites-available/iotdemo.bfh.ch
 ```bash
@@ -113,33 +150,4 @@ And then:
 ```bash
 $ sudo systemctl start certbot.service
 $ sudo systemctl enable certbot.service
-```
-
-
-## Systemd config
-```
-sudo vim /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service
-```
-
-with:
-```
-[Unit]
-Description=Gunicorn server for iotdemo.bfh.ch
-
-[Service]
-Restart=on-failure
-User=django
-Environment=DJANGO_SECRET_KEY=REPLACE_ME_BY_A_GENERATED_SECRET_KEY
-Environment=DJANGO_ALLOWED_HOSTS=iotdemo.bfh.ch
-WorkingDirectory=/home/django/sites/iotdemo.bfh.ch/source
-ExecStart=/home/django/sites/iotdemo.bfh.ch/virtualenv/bin/gunicorn \
-  --bind unix:/tmp/iotdemo.bfh.ch.socket \
-    iotdemo.wsgi:application
-
-[Install]
-WantedBy=multi-user.target
-```
-We need to protect the secret key:
-```bash
-$ sudo chmod 640 /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service 
 ```
