@@ -87,8 +87,35 @@ Note: This script modify the content of /etc/nginx/sites-available/iotdemo.bfh.c
 sudo apt install certbot
 sudo apt install python-certbot-nginx
 sudo certbot --nginx
+```
+We can check if everything is ok by:
+```
+$ sudo certbot renew --dry-run
+```
+And as we didn't want to renew the certificate manually, we create `/etc/systemd/system/certbot.service`
+
 
 ```
+[Unit]
+Description=Twice daily renewal of Let's Encrypt's certificates
+
+[Timer]
+OnCalendar=0/12:00:00
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+And then:
+
+```bash
+$ sudo systemctl start certbot.service
+$ sudo systemctl enable certbot.service
+```
+
+
 ## Systemd config
 ```
 sudo vim /etc/systemd/system/gunicorn-iotdemo.bfh.ch.service
