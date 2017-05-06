@@ -50,7 +50,9 @@ $ ../virtualenv/bin/pip install -r requirements.txt
 $ ../virtualenv/bin/python manage.py migrate
 $ ../virtualenv/bin/python manage.py collectstatic
 $ exit
+
 ```
+
 ## Nginx config
 
 Put
@@ -72,10 +74,20 @@ server {
 
 in /etc/nginx/sites-available/iotdemo.bfh.ch
 
+
+
 ```
 $ sudo unlink /etc/nginx/sites-enabled/default
 $ sudo ln -s /etc/nginx/sites-available/iotdemo.bfh.ch /etc/nginx/sites-enabled/iotdemo.bfh.ch
 $ sudo service nginx restart
+```
+## HTTPS with let's encrypt
+Note: This script modify the content of /etc/nginx/sites-available/iotdemo.bfh.ch
+```bash
+sudo apt install certbot
+sudo apt install python-certbot-nginx
+sudo certbot --nginx
+
 ```
 ## Systemd config
 ```
